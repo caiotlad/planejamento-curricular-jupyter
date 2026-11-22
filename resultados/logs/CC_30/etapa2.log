@@ -1,5 +1,5 @@
 CBC devel — COIN-OR Branch and Cut
-  args: C:\Users\CAIOLA~1\AppData\Local\Temp\e9deaedc681a48ff9fdbbe7a49b48d6c-pulp.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution C:\Users\CAIOLA~1\AppData\Local\Temp\e9deaedc681a48ff9fdbbe7a49b48d6c-pulp.sol
+  args: modelo.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
   default strategy 1
 
 ▶ Problem loading
@@ -27,7 +27,7 @@ CBC devel — COIN-OR Branch and Cut
 ▶ Root LP relaxation
 
   Bound tightening: 38 bounds tightened (38 fixed) in 0.000 s.
-  Clique strengthening: no changes (0.01s)
+  Clique strengthening: no changes (0.00s)
   Coefficient strengthening: no changes (0.00s)
   Row reductions: 51 rows removed (50 all-fixed, 0 duplicate, 1 parallel), 1 row bounds tightened (0.00s)
   LP auto: recommended dual_pesteep_psineg1_pertv61
@@ -35,19 +35,19 @@ CBC devel — COIN-OR Branch and Cut
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
   Phase        Iter       Objective   Primal inf     Dual inf     Time
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
-  Dual            0    0.000000e+00   9.2060e+01   0.0000e+00    0.011
-  LP             94    0.000000e+00   0.0000e+00   0.0000e+00    0.014
+  Dual            0    0.000000e+00   9.2060e+01   0.0000e+00    0.010
+  LP             94    0.000000e+00   0.0000e+00   0.0000e+00    0.010
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
 
-✔ LP Optimal — Frac: 28/264 (10.6%)   Obj: 0   Iters: 94   Time: 0.014s
+✔ LP Optimal — Frac: 28/264 (10.6%)   Obj: 0   Iters: 94   Time: 0.010s
 
 ▶ Preprocessing
 
    Pass   Fixed Tightened Strengthened  Subst Time(s)
   ───── ─────── ───────── ──────────── ────── ───────
-      1      27         6          100      4   0.037
-      2       0         0           11      4   0.042
-      3       0         0            6      0   0.053
+      1      27         6          100      4   0.015
+      2       0         0           11      4   0.017
+      3       0         0            6      0   0.020
 
   Processed model: 206 rows, 199 cols, 2611 NZ
                    199 integer (193 binary)
@@ -57,7 +57,7 @@ CBC devel — COIN-OR Branch and Cut
   Conflict graph: built in 0.00s, density 0.734%
   Clique strengthening: extended 0, dominated 0
 
-✔ Preprocessing complete — Time: 0.049s
+✔ Preprocessing complete — Time: 0.012s
 
 ▶ Root node heuristics
 
@@ -65,70 +65,70 @@ CBC devel — COIN-OR Branch and Cut
 
   Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
   ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
-      1      1            4       0.9818 converging                       0.077
-      1      2            4       0.9818 not converging                   0.079
-      1      3            6       1.9142 oscillating                      0.082
-      1      4            6       1.0932 oscillating                      0.084
-      1      5            6       1.9142 oscillating                      0.087
-      1      6            6       1.0932 oscillating                      0.089
-      1      7            6       1.9142 oscillating                      0.091
-      1      8            6       1.0932 oscillating                      0.094
-      1      9           14       4.6792 oscillating                      0.111
-      1     10            8       3.1051 oscillating                      0.114
-      1     30            4       1.1255 no solution                      0.151
- ★    2     30            4       0.9818 b&b solution               20    0.235
-      2     59            2       0.1255 no solution                      0.297
+      1      1            4       0.9818 converging                       0.026
+      1      2            4       0.9818 not converging                   0.026
+      1      3            6       1.9142 oscillating                      0.027
+      1      4            6       1.0932 oscillating                      0.027
+      1      5            6       1.9142 oscillating                      0.027
+      1      6            6       1.0932 oscillating                      0.028
+      1      7            6       1.9142 oscillating                      0.028
+      1      8            6       1.0932 oscillating                      0.029
+      1      9           14       4.6792 oscillating                      0.033
+      1     10            8       3.1051 oscillating                      0.034
+      1     30            4       1.1255 no solution                      0.046
+ ★    2     30            4       0.9818 b&b solution               20    0.074
+      2     59            2       0.1255 no solution                      0.094
 
-✔ Feasibility pump — best 20 in 0.236s (2 rounds, 59 passes)
+✔ Feasibility pump — best 20 in 0.075s (2 rounds, 59 passes)
 
   Heuristic                Status              BestSol  Time(s)
   ──────────────────────── ──────────── ────────────── ────────
   rounding                 no solution                    0.000
   greedy cover             no solution                    0.000
   greedy equality          no solution                    0.000
-  DiveCoefficient          no solution                    0.006
-  RINS                     no solution                    0.004
+  DiveCoefficient          no solution                    0.002
+  RINS                     no solution                    0.002
 
-✔ Root node heuristics — best 20 in 0.248s
+✔ Root node heuristics — best 20 in 0.080s
 
 ▶ Cut generation (root node)
 
   Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
   ──── ──────── ──────── ────── ────────── ──────────────── ────────
-     1      206        0     14      5.536                0    0.320
-     2      214        8     12      3.996                0    0.330
-     3      217       11     10      1.653                0    0.340
-     4      211        5     23      6.591          2.04651    0.360
-     5      213        7     23      2.985          6.94845    0.370
-     6      212        6     19      5.509          11.5981    0.390
-     7      212        6     12      3.338          14.9119    0.410
-     8      211        5     10      3.297          18.5097    0.410
+     1      206        0     14      5.536                0    0.100
+     2      214        8     12      3.996                0    0.110
+     3      217       11     10      1.653                0    0.110
+     4      211        5     23      6.591          2.04651    0.120
+     5      213        7     23      2.985          6.94845    0.120
+     6      212        6     19      5.509          11.5981    0.130
+     7      212        6     12      3.338          14.9119    0.130
+     8      211        5     10      3.297          18.5097    0.130
 
-✔ Optimal — Obj: 20   Bound: 20   Gap: 0.00%   Nodes: 0   Iters: 209   Time: 0.420s
+✔ Optimal — Obj: 20   Bound: 20   Gap: 0.00%   Nodes: 0   Iters: 209   Time: 0.140s
   Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
   Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
 
   Cut generator summary:
   Generator              Row cuts Avg density Col cuts   Time(s) Next run    
   ────────────────────── ──────── ─────────── ──────── ───────── ────────────
-  Probing                       8        96.1        0     0.011 every node  
-  Gomory                       68       179.8        0     0.008 every node  
-  Knapsack                      0         0.0        0     0.009 disabled    
-  Clique                        0         0.0        0     0.001 disabled    
-  MixedIntegerRounding2        20        62.1        0     0.010 every node  
-  FlowCover                     0         0.0        0     0.002 disabled    
-  TwoMirCuts                   96       150.8        0     0.019 disabled    
+  Probing                       8        96.1        0     0.006 every node  
+  Gomory                       68       179.8        0     0.003 every node  
+  Knapsack                      0         0.0        0     0.004 disabled    
+  Clique                        0         0.0        0     0.000 disabled    
+  MixedIntegerRounding2        20        62.1        0     0.003 every node  
+  FlowCover                     0         0.0        0     0.000 disabled    
+  TwoMirCuts                   96       150.8        0     0.005 disabled    
   ZeroHalf                      1        88.0        0     0.001 disabled    
 
 ✔ Cut generation complete — 12 cuts, obj 0 → 19.5293 in 8 passes
 
 ▶ Postprocessing
 
-✔ Postprocessing complete — Time: 0.00178s
+✔ Postprocessing complete — Time: 0.0012s
 
 Result - Optimal solution found
 Objective value:                20
 Enumerated nodes:               0
 Total iterations:               209
-Time (B&C, Wallclock seconds):  0.426927
-Total time (Wallclock seconds): 0.48517   (CPU seconds):             0.485
+Time (B&C, Wallclock seconds):  0.146454
+Total time (Wallclock seconds): 0.17511   (CPU seconds):             0.175

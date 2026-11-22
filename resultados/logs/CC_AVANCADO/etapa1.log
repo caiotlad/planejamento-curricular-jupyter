@@ -1,5 +1,5 @@
 CBC devel — COIN-OR Branch and Cut
-  args: C:\Users\CAIOLA~1\AppData\Local\Temp\8f2d8c68557a4f4d8bf0fa2bccf2bc2c-pulp.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution C:\Users\CAIOLA~1\AppData\Local\Temp\8f2d8c68557a4f4d8bf0fa2bccf2bc2c-pulp.sol
+  args: modelo.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
   default strategy 1
 
 ▶ Problem loading
@@ -27,7 +27,7 @@ CBC devel — COIN-OR Branch and Cut
 ▶ Root LP relaxation
 
   Bound tightening: 23 bounds tightened (23 fixed) in 0.000 s.
-  Clique strengthening: no changes (0.01s)
+  Clique strengthening: no changes (0.00s)
   Coefficient strengthening: no changes (0.00s)
   Row reductions: 29 rows removed (29 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
   LP auto: recommended dual_pesteep_psineg1_pertv61
@@ -35,26 +35,26 @@ CBC devel — COIN-OR Branch and Cut
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
   Phase        Iter       Objective   Primal inf     Dual inf     Time
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
-  Dual            0    0.000000e+00   3.3795e+01   0.0000e+00    0.013
-  LP            446    1.428571e+00   0.0000e+00   0.0000e+00    0.052
+  Dual            0    0.000000e+00   3.3795e+01   0.0000e+00    0.006
+  LP            446    1.428571e+00   0.0000e+00   0.0000e+00    0.013
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
 
-✔ LP Optimal — Frac: 255/360 (70.8%)   Obj: 1.42857   Iters: 446   Time: 0.052s
+✔ LP Optimal — Frac: 255/360 (70.8%)   Obj: 1.42857   Iters: 446   Time: 0.013s
 
 ▶ Preprocessing
 
    Pass   Fixed Tightened Strengthened  Subst Time(s)
   ───── ─────── ───────── ──────────── ────── ───────
-      1      18         0          257      0   0.080
-      2       0         0          277      0   0.092
-      3       0         0          230      0   0.254
-      4       0         0          165      0   0.268
-      5       0         0          122      0   0.284
-      6       0         0           92      0   0.300
-      7       0         0           85      0   0.314
-      8       0         0           76      0   0.322
-      9       0         0           46      0   0.333
-     10       0         0           23      0   0.342
+      1      18         0          257      0   0.023
+      2       0         0          277      0   0.027
+      3       0         0          230      0   0.064
+      4       0         0          165      0   0.074
+      5       0         0          122      0   0.088
+      6       0         0           92      0   0.098
+      7       0         0           85      0   0.106
+      8       0         0           76      0   0.113
+      9       0         0           46      0   0.122
+     10       0         0           23      0   0.127
 
   Processed model: 479 rows, 316 cols, 6909 NZ
                    316 integer (316 binary)
@@ -63,7 +63,7 @@ CBC devel — COIN-OR Branch and Cut
   Conflict graph: built in 0.00s, density 1.168%
   Clique strengthening: extended 0, dominated 0
 
-✔ Preprocessing complete — Time: 0.288s
+✔ Preprocessing complete — Time: 0.116s
 
 ▶ Root node heuristics
 
@@ -71,50 +71,50 @@ CBC devel — COIN-OR Branch and Cut
 
   Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
   ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
-      1      1           23       4.8185 converging                       0.364
-      1      2           17       3.8185 converging                       0.370
-      1      3            2       0.7281 converging                       0.379
-      1      4            2       0.9295 oscillating                      0.380
-      1      5           10       4.0462 oscillating                      0.388
-      1      6            4       0.8790 oscillating                      0.391
-      1      7            4       0.8790 oscillating                      0.392
-      1      8            2       0.3856 oscillating                      0.393
-      1      9            2       0.8748 oscillating                      0.394
-      1     10            4       1.8259 oscillating                      0.400
- ★    2     15           23       4.8185 solution                   10    0.511
- ★    3     83           23       4.8185 solution                    8    0.837
- ★    4    141          143      17.2817 solution                    6     1.12
-      4    240          151      20.0449 no solution                       1.39
+      1      1           23       4.8185 converging                       0.143
+      1      2           17       3.8185 converging                       0.147
+      1      3            2       0.7281 converging                       0.152
+      1      4            2       0.9295 oscillating                      0.153
+      1      5           10       4.0462 oscillating                      0.159
+      1      6            4       0.8790 oscillating                      0.161
+      1      7            4       0.8790 oscillating                      0.162
+      1      8            2       0.3856 oscillating                      0.163
+      1      9            2       0.8748 oscillating                      0.164
+      1     10            4       1.8259 oscillating                      0.168
+ ★    2     15           23       4.8185 solution                   10    0.250
+ ★    3     83           23       4.8185 solution                    8    0.379
+ ★    4    141          143      17.2817 solution                    6    0.540
+      4    240          151      20.0449 no solution                      0.710
 
-✔ Feasibility pump — best 6 in 1.04s (4 rounds, 240 passes)
+✔ Feasibility pump — best 6 in 0.579s (4 rounds, 240 passes)
 
   Heuristic                Status              BestSol  Time(s)
   ──────────────────────── ──────────── ────────────── ────────
   rounding                 no solution                    0.000
   greedy cover             no solution                    0.000
   greedy equality          no solution                    0.000
-  DiveCoefficient          no solution                    0.009
-  RINS                     no solution                    0.011
+  DiveCoefficient          no solution                    0.006
+  RINS                     no solution                    0.006
 
-✔ Root node heuristics — best 6 in 1.06s
+✔ Root node heuristics — best 6 in 0.592s
 
 ▶ Cut generation (root node)
 
   Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
   ──── ──────── ──────── ────── ────────── ──────────────── ────────
-     1      479        0    153      19.37          4.99167     1.41
+     1      479        0    153      19.37          4.99167    0.730
 
   ✘ LP relaxation infeasible or too expensive
 
 
-✔ Optimal — Obj: 6   Bound: 6   Gap: 0.00%   Nodes: 0   Iters: 76   Time: 1.43s
+✔ Optimal — Obj: 6   Bound: 6   Gap: 0.00%   Nodes: 0   Iters: 76   Time: 0.740s
   Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
   Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
 
   Cut generator summary:
   Generator              Row cuts Avg density Col cuts   Time(s) Next run    
   ────────────────────── ──────── ─────────── ──────── ───────── ────────────
-  Probing                      10         2.0      148     0.002 every node  
+  Probing                      10         2.0      148     0.001 every node  
   Gomory                        0         0.0        0     0.000 disabled    
   Knapsack                      0         0.0        0     0.000 disabled    
   Clique                        0         0.0        0     0.000 disabled    
@@ -126,11 +126,11 @@ CBC devel — COIN-OR Branch and Cut
 
 ▶ Postprocessing
 
-✔ Postprocessing complete — Time: 0.00465s
+✔ Postprocessing complete — Time: 0.00365s
 
 Result - Optimal solution found
 Objective value:                6
 Enumerated nodes:               0
 Total iterations:               76
-Time (B&C, Wallclock seconds):  1.4369
-Total time (Wallclock seconds): 1.46492   (CPU seconds):             1.465
+Time (B&C, Wallclock seconds):  0.746637
+Total time (Wallclock seconds): 0.773313   (CPU seconds):             0.774

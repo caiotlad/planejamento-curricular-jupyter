@@ -1,31 +1,31 @@
-# Planejamento curricular em Jupyter - fases 2 e 3
+# Planejamento curricular individual
 
-Repositório: [https://github.com/caiotlad/planejamento-curricular-jupyter](https://github.com/caiotlad/planejamento-curricular-jupyter).
+GCC118 · Programação Matemática · UFLA · 2026/2
 
-## 1. Problema e dados
+Entrega da fase 3 · Caio Teixeira Ladeira
 
-Planejamento curricular individual - GCC118 / Programação Matemática / UFLA / 2026/2. Aluno: Caio Teixeira Ladeira. Fases 2 e 3: formulação exata, testes no solver e métodos heurísticos, com execução em Jupyter.
+Repositório [caiotlad/planejamento-curricular-jupyter](https://github.com/caiotlad/planejamento-curricular-jupyter)
 
-O problema consiste em distribuir as disciplinas restantes entre períodos letivos. Há dois objetivos em ordem de prioridade: concluir o curso no menor número de períodos e, mantendo essa duração, equilibrar os créditos. Um plano só é aceito se respeitar os requisitos de matrícula considerados no modelo.
+## 1. Proposta e caracterização dos dados
 
-### Dados públicos e perfis experimentais
+O projeto organiza os componentes pendentes de um estudante ao longo dos semestres. O primeiro objetivo é concluir no menor número de períodos T. Entre planos com o mesmo T, minimiza-se o desequilíbrio B dos créditos. A proposta de uma página da fase 0 acompanha a entrega.
 
-| Curso e matriz | Selecionados | Aprovados | Pendentes | Créditos pendentes |
-| --- | --- | --- | --- | --- |
-| Computação 2023/1 | 47 | 3 | 44 | 156 |
-| Veterinária 2022/2 | 63 | 0 | 63 | 282 |
+As matrizes públicas do SIG/UFLA são identificadas como 313 (Computação) e 302 (Veterinária). A tabela descreve o recorte transcrito nos dois CSVs.
 
-As disciplinas e os requisitos foram transcritos das matrizes públicas do SIG/UFLA, identificadas como 313 e 302. Os dados estão em dois CSV, com código, nome, créditos, carga horária, módulo, pré-requisitos, correquisitos e percentual mínimo. Os requisitos de Computação incorporam a revisão do SIG feita em 06/11/2026.
+| Matriz | Componentes | Créditos | Pré-requisitos | Correquisitos | Percentuais |
+| --- | --- | --- | --- | --- | --- |
+| Computação 2023/1 | 47 | 172 | 37 | 7 | 3 |
+| Veterinária 2022/2 | 63 | 282 | 171 | 11 | 0 |
 
-O histórico de Computação considera GAC124, GAC108 e GCC218 aprovadas. As eletivas já foram escolhidas: o modelo organiza o conjunto selecionado, sem decidir quais eletivas cursar. O histórico, essa seleção e os limites de créditos são escolhas experimentais.
+Os códigos são únicos e todos os pré-requisitos e correquisitos cadastrados apontam para códigos presentes no respectivo conjunto. Créditos e cargas são não negativos. Os percentuais são registrados separadamente da carga horária. Esses controles verificam a consistência interna dos dados utilizados.
 
-### Hipóteses
+O perfil base de Computação considera GAC124, GAC108 e GCC218 aprovadas, deixando 44 componentes e 156 créditos pendentes. O perfil avançado também considera os módulos 1 e 2 aprovados. Veterinária parte de um perfil sem aprovações. Os históricos, a seleção de eletivas e os limites de créditos são parâmetros experimentais. Assume-se aprovação nos componentes cursados.
 
-Cada componente futuro é considerado aprovado ao final do período. Por isso, pré-requisitos fortes e mínimos são representados como aprovação anterior. Um correquisito pode ter sido aprovado antes ou ser cursado junto; relações recíprocas obrigam simultaneidade. Não são modeladas oferta de turmas, horários, vagas, equivalências e reprovações futuras.
+Cada TCC de Computação tem zero créditos e 850 unidades de carga de 10 minutos. A base fixa para percentuais é 16.968 unidades, equivalentes a 2.828 horas-relógio. Ela inclui 108 horas complementares, com zero horas complementares no histórico experimental. Ética exige 60% e os TCCs, 65% da carga total aprovada antes do período. Os limiares inteiros são 10.181 e 11.030 unidades.
 
-Créditos e carga horária são medidas distintas. Em Computação, cada TCC tem zero créditos, mas 170 horas-aula. A carga é armazenada em unidades de 10 minutos: 85 unidades por crédito regular e 850 por TCC. O total fixo do curso é 16.968 unidades (2.828 horas-relógio), incluindo 108 horas complementares. O histórico experimental não possui horas complementares aprovadas.
+A viabilidade dos planos refere-se às regras curriculares incorporadas. Oferta de turmas, choques de horário e vagas ficam fora do recorte. Pré-requisitos fortes e mínimos usam aprovação anterior. Correquisitos aceitam aprovação anterior ou matrícula simultânea. Relações recíprocas exigem simultaneidade.
 
-Ética exige 60% do curso concluído, e os TCCs exigem 65%. Os limiares são arredondados para cima: 10.181 e 11.030 unidades, respectivamente. Apenas a carga aprovada antes do período pode liberar esses componentes.
+Fontes [Computação - matriz 313](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=313&op=abrir) e [Veterinária - matriz 302](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=302&op=abrir).
 
 ## 2. Formulação exata
 
@@ -129,21 +129,31 @@ A primeira etapa possui nH+H variáveis binárias, sendo n o número de discipli
 
 A implementação está na seção 3 do notebook, nas funções montar_modelo e resolver_exato. O plano final também é conferido diretamente pelos dados, sem depender das variáveis e restrições do solver. Se uma chamada para por tempo, seu status é preservado. Um plano válido não é automaticamente uma prova de ótimo.
 
-## 4. Heurísticas e experimentos
+## 4. Métodos da fase 3
 
-### Construção gulosa
+### Heurística construtiva gulosa
 
-O algoritmo monta um período de cada vez. Prioriza disciplinas que liberam cadeias mais longas de pré-requisitos; em empate, prioriza maior carga horária e depois o código. Para incluir uma disciplina, reúne seus correquisitos ainda pendentes em um pacote. O pacote só entra se os pré-requisitos e percentuais estiverem satisfeitos antes do período e se seus créditos couberem na capacidade.
-
-Ao encerrar um período, seus componentes passam a integrar as aprovações para o próximo. Se não houver pacote elegível ou o horizonte acabar, a construção retorna sem plano. Isso é uma falha da heurística, não uma prova de inviabilidade.
+O algoritmo monta um período de cada vez. Para uma disciplina candidata, reúne os correquisitos pendentes necessários naquele período. O pacote é elegível quando os requisitos de aprovação anterior e de carga mínima estão satisfeitos e os créditos cabem na capacidade restante. Os pacotes são priorizados pelo comprimento da maior cadeia de pré-requisitos que podem desbloquear. Os empates usam a carga horária do pacote e os códigos. Seleciona-se o primeiro pacote dessa ordem até esgotar as opções.
 
 ### Busca local
 
-A busca parte do plano guloso e tenta duas vizinhanças: realocar uma disciplina para outro período e trocar os períodos de duas disciplinas. Aceita a primeira melhora viável em (T,B), reinicia a procura e termina quando não existe melhora nessas vizinhanças. O validador confere todos os requisitos a cada movimento aceito. A busca é determinística e não consulta respostas do solver.
+O plano guloso é a solução inicial. As vizinhanças movem uma disciplina para outro período ou trocam os períodos de duas disciplinas. A busca aceita a primeira melhora viável no par (T, B) e reinicia a exploração. Ela termina quando as duas vizinhanças deixam de oferecer melhora. Cada movimento aceito passa pelo validador de capacidade, requisitos e consistência dos períodos.
 
-### Cenários
+### Metaheurística GRASP
 
-| Cenário | Pendentes | Créditos | U | H |
+O GRASP (Greedy Randomized Adaptive Search Procedure) combina construção gulosa aleatorizada e busca local. O primeiro início de cada semente usa a construção determinística e sua busca local. Nos demais, a construção sorteia uniformemente um dos até três melhores pacotes elegíveis da lista restrita de candidatos (LRC). O tamanho da LRC controla a diversificação. A busca local melhora cada construção viável e, ao final dos inícios, preserva-se o melhor par (T, B).
+
+Cada execução usa oito inícios e uma semente. O primeiro início fornece a referência determinística, de modo que toda execução que parte de uma construção viável pode preservar aquele resultado. O tempo do GRASP inclui todos os inícios e buscas locais. A comparação verifica se a diversificação melhora o plano o suficiente para compensar esse tempo adicional.
+
+### Branch and Bound com limite de nós
+
+O método começa com o plano da busca local e examina horizontes em ordem crescente. Cada nó fixa parte das alocações e cada ramo escolhe um período para a disciplina seguinte. A busca em profundidade elimina ramos inviáveis ou cujo limite inferior já alcança o incumbente.
+
+Para T fixo e S créditos totais, usamos o maior entre dois limites para D = T × B. Um considera os múltiplos do máximo divisor comum dos créditos. O outro soma duas vezes os desvios positivos T × C[t] - S das cargas parciais, pois elas só podem aumentar e os desvios do plano completo somam zero. Com o orçamento de 50.000 nós, NodeLimit indica que a busca devolveu o melhor plano encontrado até a interrupção.
+
+## 5. Instâncias e protocolo de execução
+
+| Cenário | Pendentes | Créditos | Limite U | Horizonte H |
 | --- | --- | --- | --- | --- |
 | SINT_8 | 8 | 30 | 16 | 4 |
 | SINT_16 | 16 | 62 | 16 | 6 |
@@ -155,31 +165,29 @@ A busca parte do plano guloso e tenta duas vizinhanças: realocar uma disciplina
 | CC_PRAZO_6 | 44 | 156 | 24 | 6 |
 | VET_30 | 63 | 282 | 30 | 12 |
 
-Os sintéticos são gerados com 8, 16 e 24 disciplinas, quatro cadeias de pré-requisitos e créditos alternando 2, 4 e 6. Os casos CC_18/24/30 variam a capacidade; CC_AVANCADO também considera os módulos 1 e 2 aprovados; CC_PRAZO_6 limita a conclusão a seis períodos. VET_30 amplia o porte e usa outro curso.
+Os sintéticos aumentam de 8 para 24 disciplinas e usam quatro cadeias de pré-requisitos. Computação varia capacidade, histórico e horizonte. Veterinária avalia outro currículo em uma instância de maior porte. CC_PRAZO_6 tem 156 créditos pendentes e comporta 6 × 24 = 144, o que certifica inviabilidade por capacidade.
 
-### Protocolo
+Execução em 21/11/2026 às 21:40 (UTC-3), com Python 3.12.6, JupyterLab 4.6.3, ipykernel 7.4.0, PuLP 4.0.0 e CBC do pacote cbcbox 2.935. CBC usou uma thread, sementes CLP/CBC iguais a 1, sem warm start, e limite de 20 segundos por chamada.
 
-Execução em 06/11/2026 23:05 -0300, no JupyterLab 4.6.3, com kernel ipykernel 7.4.0. Python 3.12.6, Windows 11, PuLP 4.0.0 e CBC do pacote cbcbox 2.935. Uma execução por cenário, uma thread, sementes CLP/CBC iguais a 1, sem warm start e limite de 20 segundos por chamada. A instalação e a execução do notebook foram verificadas em um ambiente Python separado. Os tempos não foram medidos sob carga controlada; a comparação é descritiva.
+Gulosa, busca local e Branch and Bound foram executados uma vez por cenário. GRASP foi executado com as sementes 1, 2, 3, 4 e 5. Cada execução usa oito inícios e LRC de tamanho até três, totalizando 360 tentativas de construção. Houve 42 tentativas sem plano. Os tempos foram medidos sem controle de carga da máquina e a comparação é descritiva.
 
-## 5. Resultados do solver
+## 6. Referência exata do CBC
 
-A tabela mostra o plano inteiro disponível ao final da busca e o tempo total, incluindo montagem e chamadas ao CBC. F1 mede duração; F2 mede equilíbrio. Nos oito casos viáveis, F1 foi provada ótima; CC_PRAZO_6 foi provado inviável.
+O CBC certificou a duração mínima nos oito cenários viáveis. A tabela registra o plano inteiro disponível ao final do protocolo. O tempo cobre montagem do modelo e chamadas ao solver. O status se refere à última chamada.
 
 | Cenário | T | B | Tempo (s) | Última chamada | Gap |
 | --- | --- | --- | --- | --- | --- |
-| SINT_8 | 2 | 2,000 | 0,502 | Optimal | 0,00% |
-| SINT_16 | 5 | 3,200 | 1,062 | Optimal | 0,00% |
-| SINT_24 | 7 | 6,857 | 1,313 | Optimal | 0,00% |
-| CC_18 | 9 | 8,000 | 27,023 | TimeLimit | - |
-| CC_24 | 7 | 6,857 | 21,977 | TimeLimit | 15,63% |
-| CC_30 | 6 | 20,000 | 2,696 | Optimal | 0,00% |
-| CC_AVANCADO | 6 | 5,333 | 22,162 | TimeLimit | 15,79% |
-| CC_PRAZO_6 | - | - | 0,208 | Infeasible | - |
-| VET_30 | 10 | 4,800 | 22,431 | TimeLimit | 25,01% |
+| SINT_8 | 2 | 2,000 | 0,189 | Optimal | 0,00% |
+| SINT_16 | 5 | 3,200 | 0,308 | Optimal | 0,00% |
+| SINT_24 | 7 | 6,857 | 0,434 | Optimal | 0,00% |
+| CC_18 | 9 | 8,000 | 22,363 | TimeLimit | - |
+| CC_24 | 7 | 6,857 | 21,490 | TimeLimit | 15,63% |
+| CC_30 | 6 | 20,000 | 1,385 | Optimal | 0,00% |
+| CC_AVANCADO | 6 | 5,333 | 21,234 | TimeLimit | 15,79% |
+| CC_PRAZO_6 | - | - | 0,172 | Infeasible | - |
+| VET_30 | 10 | 4,800 | 21,565 | TimeLimit | 25,01% |
 
-Gap = |objetivo - limite inferior| / |objetivo|. Os limites impressos no log são arredondados, portanto os gaps derivados são aproximados. O denominador pode diferir da linha Gap do CBC. Um traço indica ausência de incumbente ou de chamada, não gap zero.
-
-Em CC_18, F2 não encontrou incumbente no tempo disponível: o plano exibido foi obtido em F1. Nos demais casos com plano e TimeLimit em F2, a tabela usa seu incumbente. Limites inferiores de F2: CC_18: 6,99777; CC_24: 5,78571; CC_AVANCADO: 4,49100; VET_30: 3,59965. A interrupção por tempo não certifica os ótimos de equilíbrio.
+O gap é |objetivo - limite inferior| / |objetivo|. Os limites recuperados do log são arredondados. O traço indica ausência de incumbente ou de chamada. Em CC_18, F2 terminou por tempo sem incumbente, e o plano veio de F1. O Apêndice A fornece certificados complementares dos valores de B para as quatro chamadas F2 com TimeLimit.
 
 ### Dimensões antes do presolve
 
@@ -195,51 +203,77 @@ Em CC_18, F2 não encontrou incumbente no tempo disponível: o plano exibido foi
 | CC_PRAZO_6 | 270 | 547 | - | - |
 | VET_30 | 768 | 3038 | 640 | 1923 |
 
-CC_PRAZO_6 tem 156 créditos pendentes, mas só comporta 6 x 24 = 144. Essa conta também prova sua inviabilidade. Os três sintéticos e CC_30 tiveram os dois objetivos provados ótimos nesta execução. Os tempos separados de F1/F2 e os logs estão no conjunto de resultados.
+## 7. Comparação de qualidade e tempo
 
-## 6. Comparação dos métodos
+Nos casos viáveis, os métodos e todas as sementes atingiram o mesmo T mínimo. Por isso, B é comparado à mesma duração. A última coluna conta as sementes do GRASP que igualaram o ótimo de referência, incluindo os certificados do Apêndice A.
 
-Nos oito casos viáveis, as duas heurísticas atingiram o mesmo T mínimo provado em F1. Portanto, B é comparado com a mesma duração em cada linha. O tempo da busca local inclui a construção; o tempo CBC inclui montagem e suas duas etapas.
+| Cenário | T | B CBC | B gulosa | B local | B B&B | B GRASP (mín. / med. / máx.) | Ótimos |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SINT_8 | 2 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 / 2,000 / 2,000 | 5/5 |
+| SINT_16 | 5 | 3,200 | 17,600 | 17,600 | 3,200 | 10,400 / 10,400 / 13,600 | 0/5 |
+| SINT_24 | 7 | 6,857 | 14,857 | 10,286 | 6,857 | 6,857 / 10,286 / 10,286 | 2/5 |
+| CC_18 | 9 | 8,000 | 8,000 | 8,000 | 8,000 | 8,000 / 8,000 / 8,000 | 5/5 |
+| CC_24 | 7 | 6,857 | 20,571 | 10,286 | 10,286 | 6,857 / 6,857 / 6,857 | 5/5 |
+| CC_30 | 6 | 20,000 | 40,000 | 20,000 | 20,000 | 20,000 / 20,000 / 20,000 | 5/5 |
+| CC_AVANCADO | 6 | 5,333 | 33,333 | 20,000 | 20,000 | 5,333 / 5,333 / 5,333 | 5/5 |
+| CC_PRAZO_6 | - | - | - | - | - | - | - |
+| VET_30 | 10 | 4,800 | 12,000 | 6,800 | 6,800 | 4,800 / 4,800 / 6,400 | 3/5 |
 
-| Cenário | T | B CBC | B gulosa | B local | t gulosa (s) | t local (s) |
+GRASP retornou plano viável em 40/45 execuções e igualou o ótimo em 30/40 execuções viáveis. Melhorou a busca local em 22/40 execuções viáveis, em pelo menos uma semente de 5 cenários e na mediana de 4. Em CC_AVANCADO, a busca local obteve B = 20,000, e a mediana do GRASP foi 5,333 com a mesma duração. A mediana de tempo do GRASP foi 0,6316 s. O ótimo de referência é 5,333.
+
+### Tempos totais em segundos
+
+| Cenário | CBC | Gulosa | Busca local | B&B | GRASP (mediana) | GRASP viável |
 | --- | --- | --- | --- | --- | --- | --- |
-| SINT_8 | 2 | 2,000 | 2,000 | 2,000 | 0,0020 | 0,0024 |
-| SINT_16 | 5 | 3,200 | 17,600 | 17,600 | 0,0022 | 0,0119 |
-| SINT_24 | 7 | 6,857 | 14,857 | 10,286 | 0,0054 | 0,0930 |
-| CC_18 | 9 | 8,000 | 8,000 | 8,000 | 0,0126 | 0,1118 |
-| CC_24 | 7 | 6,857 | 20,571 | 10,286 | 0,0103 | 0,1359 |
-| CC_30 | 6 | 20,000 | 40,000 | 20,000 | 0,0126 | 0,1753 |
-| CC_AVANCADO | 6 | 5,333 | 33,333 | 20,000 | 0,0114 | 0,1215 |
-| VET_30 | 10 | 4,800 | 12,000 | 6,800 | 0,0216 | 0,7089 |
+| SINT_8 | 0,1887 | 0,0008 | 0,0012 | 0,0013 | 0,0042 | 5/5 |
+| SINT_16 | 0,3077 | 0,0009 | 0,0061 | 0,0092 | 0,0705 | 5/5 |
+| SINT_24 | 0,4338 | 0,0035 | 0,0394 | 0,0725 | 0,2302 | 5/5 |
+| CC_18 | 22,3630 | 0,0105 | 0,0926 | 0,0938 | 0,7916 | 5/5 |
+| CC_24 | 21,4897 | 0,0071 | 0,1186 | 0,8186 | 1,0895 | 5/5 |
+| CC_30 | 1,3854 | 0,0091 | 0,1293 | 0,8133 | 1,0038 | 5/5 |
+| CC_AVANCADO | 21,2338 | 0,0084 | 0,0971 | 1,5142 | 0,6316 | 5/5 |
+| CC_PRAZO_6 | 0,1721 | 0,0092 | 0,0092 | 0,0095 | 0,0610 | 0/5 |
+| VET_30 | 21,5654 | 0,0147 | 0,5648 | 1,1655 | 5,3325 | 5/5 |
 
-A busca local melhorou B em cinco casos e manteve o valor em três. Em CC_30, atingiu B=20, igual ao ótimo provado. Em SINT_16, ficou em B=17,6, acima do ótimo 3,2, mostrando uma limitação das vizinhanças e da aceitação apenas de melhoras.
+Busca local inclui a construção inicial. Branch and Bound inclui a construção, a busca local e a árvore. GRASP inclui os oito inícios e as buscas locais de cada semente. O CSV contém os valores individuais.
+
+## 8. Figura e verificação
 
 ![Figura 1 - Qualidade versus tempo](../resultados/qualidade_tempo.png)
 
-Figura 1. Qualidade versus tempo em três cenários representativos. O tempo está em escala logarítmica. T aparece junto aos pontos e tem prioridade sobre B. O ponto CBC é o plano retornado no protocolo, inclusive quando F2 termina por tempo.
+Figura 1. Qualidade versus tempo para três instâncias. Cada diamante verde representa uma das sementes do GRASP. O eixo do tempo é logarítmico. A duração T é comum aos pontos do mesmo painel.
 
-Em CC_24, a busca local retornou B=10,286 em 0,136 s; o CBC retornou 6,857 em 21,977 s. Em VET_30, foram B=6,800 em 0,709 s e B=4,800 em 22,431 s, respectivamente. Os tempos observados não constituem uma garantia geral de velocidade.
+Os resultados mostram ganhos de equilíbrio com reinícios em parte das instâncias. Em VET_30, a mediana de B do GRASP foi 4,800 em 5,3325 s, ante B = 6,800 em 0,5648 s na busca local. O plano de referência do CBC teve B = 4,800 em 21,5654 s. Tempos são medições do protocolo.
 
-## 7. Verificação, reprodução e limites
+O Branch and Bound provou ótimo em SINT_8, SINT_16, SINT_24, CC_18. Melhorou o equilíbrio da busca local em SINT_16, SINT_24. O limite de nós foi atingido em CC_24, CC_30, CC_AVANCADO, VET_30. Em SINT_16, obteve B = 3,200, com 234 nós e duração de 5 períodos. O CSV registra o status e os nós de cada execução.
 
-### Verificações executadas
+### Verificação e reprodução
 
-O notebook foi executado do início ao fim em um kernel Jupyter real, em ambiente Python separado. Suas 17 células de código terminaram sem erro. Foram aprovados 13 testes: enumeração independente, capacidade, pré-requisitos, correquisitos dirigidos e recíprocos, histórico, disciplina ausente, percentuais, TCC sem créditos, busca local, inviabilidade e validade dos períodos.
+O notebook foi executado em um kernel Jupyter. Passaram 20 testes, incluindo reprodução por semente, recuperação da busca local com um só início, registro de falhas de construção e preservação do incumbente no limite de nós. Foram conferidos 72 planos, 13 melhoras da busca local, 45 execuções GRASP e as dimensões das 17 chamadas ao CBC.
 
-Os 24 planos retornados foram conferidos diretamente pelas regras dos dados, com recálculo de T e B. Foram verificadas as 13 melhoras aceitas pela busca local e as dimensões das 17 chamadas CBC. O validador também exige períodos consecutivos, coerentemente com o modelo.
+Abra Planejamento_Curricular.ipynb e execute todas as células em um kernel novo. A configuração padrão carrega e verifica as medições incluídas. REEXECUTAR = True salva novas medições em uma pasta separada. O arquivo comparacao.csv registra objetivos, tempos, status e sementes. O arquivo planos.json guarda as atribuições e os resultados por execução. Os logs registram as chamadas do CBC.
 
-### Interpretação
+## Apêndice A. Certificados complementares de otimalidade
 
-A capacidade experimental de Computação de 18, 24 e 30 créditos resultou em durações mínimas de 9, 7 e 6 períodos. Com o histórico avançado, o limite de 24 créditos permitiu concluir em 6 períodos. Menor duração não implica menor B: os requisitos e a quantidade de períodos também influenciam o equilíbrio.
+A etapa F1 do protocolo original provou a menor duração T em todos os cenários viáveis. Fixamos essa duração nos quatro casos com TimeLimit em F2 e recalculamos o desequilíbrio dos planos válidos disponíveis em resultados/planos.json, inclusive o plano de F1 em CC_18.
 
-A construção fornece um ponto de partida rápido; a busca local pode melhorar sua distribuição, mas pode parar longe do ótimo global. O CBC provou a duração mínima nos casos viáveis, porém quatro chamadas F2 pararam por tempo. Viabilidade e prova de ótimo são informações distintas.
+### Enumeração exata das cargas por período
 
-### Reprodução
+Sejam S o total de créditos pendentes, U o limite por período e g o máximo divisor comum dos créditos das disciplinas pendentes. Cada carga C[t] é um múltiplo de g entre 0 e U. Enumeramos perfis de T cargas em ordem não decrescente, com soma S. Para comparar sem arredondamentos, usamos D = T × B = soma de |T × C[t] - S|. Um perfil só pode melhorar o plano se seu D for estritamente menor que o D do plano.
 
-Abra Planejamento_Curricular.ipynb e use Restart Kernel and Run All Cells. As células definem os algoritmos, executam os testes, conferem os resultados e apresentam tabelas e a Figura 1. Para novas medições, altere REEXECUTAR para True; uma nova pasta será criada. O conjunto entregue permanece em resultados/ e é o utilizado neste relatório.
+| Cenário | T | S | U | g | B ótimo exato | Perfis de carga estritamente melhores |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| CC_18 | 9 | 156 | 18 | 2 | 8 | Nenhum |
+| CC_24 | 7 | 156 | 24 | 2 | 48/7 | 6 períodos de 22 e 1 de 24 |
+| CC_AVANCADO | 6 | 124 | 24 | 2 | 16/3 | Nenhum |
+| VET_30 | 10 | 282 | 30 | 1 | 24/5 | 8 períodos de 28 e 2 de 29, ou 9 de 28 e 1 de 30 |
 
-### Limitações e fontes
+A enumeração relaxa os requisitos curriculares e B independe da ordem das cargas. Logo, a ausência de um perfil melhor certifica a solução em CC_18 e CC_AVANCADO diretamente.
 
-Há uma execução por cenário, sem análise estatística ou controle de carga da máquina. Não são modeladas oferta de turmas, horários, vagas e reprovações futuras. A análise sistemática de incertezas da fase 4 e a apresentação final são etapas posteriores.
+### Testes de viabilidade dos perfis restantes
 
-UFLA. SIG: matrizes de Computação 2023/1 (313) e Veterinária 2022/2 (302); ementas de TCC I e II (9785 e 9786). Requisitos transcritos na revisão de 06/11/2026. Os links completos estão no README e no notebook. GCC118: enunciado do trabalho prático, semestre 2026/2, fornecido na disciplina.
+Para CC_24 e VET_30, testamos cada perfil melhor no modelo de F2 com a duração fixa e as restrições curriculares. Para reproduzir o teste, use montar_modelo(dados, T) e substitua a função objetivo por zero. Para cada carga v do perfil, use um indicador binário z[t,v]. Em cada período, imponha que a soma dos indicadores seja 1 e que a carga C[t] seja a soma de v × z[t,v]. Para cada v, fixe a soma de z[t,v] ao número de períodos dessa carga no perfil. Assim, o solver pode escolher a ordem das cargas.
+
+Nos testes complementares, as três chamadas auxiliares ao CBC retornaram Infeasible: o perfil de CC_24 com B = 24/7 e os dois perfis de VET_30 com B = 16/5 e B = 18/5. Como os planos da tabela são viáveis e todos os perfis estritamente melhores foram excluídos, os valores de B são ótimos na duração mínima.
+
+Com a execução original e os certificados complementares, os dois objetivos estão provados ótimos nos oito cenários viáveis. Os status, gaps e tempos das chamadas originais permanecem os do protocolo de 20 segundos por chamada. Os testes complementares constituem evidência de otimalidade à parte.

@@ -1,5 +1,5 @@
 CBC devel — COIN-OR Branch and Cut
-  args: C:\Users\CAIOLA~1\AppData\Local\Temp\9731c794a15b46cbbeb7180a5d840797-pulp.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution C:\Users\CAIOLA~1\AppData\Local\Temp\9731c794a15b46cbbeb7180a5d840797-pulp.sol
+  args: modelo.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
   default strategy 1
 
 ▶ Problem loading
@@ -35,10 +35,10 @@ CBC devel — COIN-OR Branch and Cut
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
   Phase        Iter       Objective   Primal inf     Dual inf     Time
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
-  Dual            0    0.000000e+00   3.7080e+01   0.0000e+00    0.008
-  Dual          167    2.305669e+00   2.1444e+03   0.0000e+00    0.015
+  Dual            0    0.000000e+00   3.7080e+01   0.0000e+00    0.005
+  Dual          167    2.305669e+00   2.1444e+03   0.0000e+00    0.008
   ──────── ──────── ─────────────── ──────────── ──────────── ────────
 
-✔ LP Infeasible — Frac: 124/270 (45.9%)   Obj: 2.30567   Iters: 167   Time: 0.015s
-Problem is infeasible - 0.011 seconds
-Total time (Wallclock seconds): 0.0493069   (CPU seconds):             0.048
+✔ LP Infeasible — Frac: 124/270 (45.9%)   Obj: 2.30567   Iters: 167   Time: 0.008s
+Problem is infeasible - 0.006 seconds
+Total time (Wallclock seconds): 0.0357709   (CPU seconds):             0.035
