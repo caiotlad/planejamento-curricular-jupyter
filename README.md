@@ -18,7 +18,7 @@ python -m venv .venv
 No JupyterLab, selecione o kernel desse ambiente e use **Restart Kernel and Run All Cells**. As saídas da execução também estão armazenadas no notebook.
 
 - **Seções 1 a 9.** `REEXECUTAR = False` carrega os resultados nominais da Fase 3 e verifica os planos, as melhoras locais e as dimensões dos modelos. Mude para `True` para repetir as medições nominais.
-- **Seções 10.1 a 10.3.** `REEXECUTAR_FASE4 = False` carrega e verifica a calibração, a avaliação, os certificados e os cenários de incerteza. Com `True`, o notebook refaz os experimentos e as provas auxiliares sobre os planos de referência arquivados em `resultados/`. O orçamento padrão de revisão é de 8 s por chamada do CBC.
+- **Seções 10.1 a 10.4.** `REEXECUTAR_FASE4 = False` carrega e verifica a calibração, a avaliação, os certificados e os cenários de incerteza. Com `True`, o notebook refaz os experimentos e as provas auxiliares sobre os planos de referência arquivados em `resultados/`. O orçamento padrão de revisão é de 8 s por chamada do CBC.
 
 Novas medições são salvas em diretórios com data e hora. Tempos e incumbentes de chamadas interrompidas podem variar conforme a máquina e a carga do sistema. Mantenha a estrutura do pacote para executar as verificações. As assinaturas SHA-256 registradas no JSON vinculam as medições aos CSVs curriculares e aos planos nominais de referência.
 
@@ -39,6 +39,7 @@ Novas medições são salvas em diretórios com data e hora. Tempos e incumbente
 | [Cenários de incerteza](resultados_fase4/incerteza.csv) | 35 eventos isolados, com prazo, atraso, disciplinas deslocadas e certificação |
 | [Sensibilidade](resultados_fase4/sensibilidade.csv) | 20 casos adicionais com intensidade variável da redução de créditos e combinação com reprovação |
 | [Base de carga horária do PPC](resultados_fase4/base_ppc.json) | Quatro testes de prazo mínimo com a carga total de Computação como referência para os limiares |
+| [Estágio final de Veterinária](resultados_fase4/estagio_veterinaria.json) | Prazo e equilíbrio no teste conservador em que EMV0755 ocorre após os demais componentes |
 | [Experimentos detalhados](resultados_fase4/experimentos.json) | Planos, prefixos aprovados, transições em SINT_16, protocolo, ambiente e chamadas do solver |
 | [Certificados](resultados_fase4/certificados.json) | Perfis de carga considerados e status das provas auxiliares |
 
@@ -53,4 +54,5 @@ O prazo mede a conclusão dos componentes do recorte. A base experimental de 2.8
 - [Computação, matriz 313](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=313&op=abrir).
 - [PPC de Ciência da Computação, 2023](https://icet.ufla.br/images/GRADUACAO/Ciencia_Computacao/PPC_Ciencia_da_Computacao-08-11-2023.docx_compressed.pdf).
 - [Veterinária, matriz 302](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=302&op=abrir).
+- [Cartilha de orientação de EMV0755, 2026](https://dmv.ufla.br/images/GUIA_MATRIZ_20222.pdf#page=2).
 - [Ementa de TCC I](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9785) e [ementa de TCC II](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9786).
