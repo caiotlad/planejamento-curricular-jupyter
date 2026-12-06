@@ -1,0 +1,21 @@
+﻿cenario,evento,inicio,reducao,reprovada,T_nominal,T_revisto,H,U,creditos_pendentes,capacidade_disponivel,capacidade_util,atraso,preservado,movidas,status,prazo_certificado,mudancas_certificadas,tempo_s
+CC_18,Limite persistente (-2),2,2,,9,10,12,18,138,176,176,1,False,5,Ótimo,True,True,0.2461089000062202
+CC_18,Limite persistente (-4),2,4,,9,12,12,18,138,154,154,3,False,10,Ótimo,True,True,1.2662530000015977
+CC_18,Limite persistente (-8),2,8,,9,,12,18,138,110,110,,False,,Inviável por capacidade,False,False,3.960000321967527e-05
+CC_18,Reprovação inicial + limite (-4),2,4,GMM102,9,12,12,18,142,154,154,3,False,10,Ótimo,True,True,0.33414649999758694
+CC_24,Limite persistente (-2),2,2,,7,8,10,24,132,198,198,1,False,3,Ótimo,True,True,0.5820791000005556
+CC_24,Limite persistente (-4),2,4,,7,8,10,24,132,180,180,1,False,7,Ótimo,True,True,0.18486290000146255
+CC_24,Limite persistente (-8),2,8,,7,10,10,24,132,144,144,3,False,13,Ótimo,True,True,0.27908429999661166
+CC_24,Reprovação inicial + limite (-4),2,4,GMM102,7,8,10,24,136,180,180,1,False,8,Ótimo,True,True,0.18113979999907315
+CC_30,Limite persistente (-2),2,2,,6,6,10,30,126,252,252,0,True,0,Preservado,True,True,0.00020389999554026872
+CC_30,Limite persistente (-4),2,4,,6,7,10,30,126,234,234,1,False,5,Ótimo,True,True,0.6036583999957656
+CC_30,Limite persistente (-8),2,8,,6,7,10,30,126,198,198,1,False,8,Ótimo,True,True,0.17160750000039116
+CC_30,Reprovação inicial + limite (-4),2,4,GCC261,6,7,10,30,130,234,234,1,False,7,Ótimo,True,True,0.6335248000032152
+CC_AVANCADO,Limite persistente (-2),2,2,,6,6,10,24,102,198,198,0,True,0,Preservado,True,True,0.00016480000340379775
+CC_AVANCADO,Limite persistente (-4),2,4,,6,7,10,24,102,180,180,1,False,1,Ótimo,True,True,0.18476669999654405
+CC_AVANCADO,Limite persistente (-8),2,8,,6,8,10,24,102,144,144,2,False,8,Ótimo,True,True,0.21327710000332445
+CC_AVANCADO,Reprovação inicial + limite (-4),2,4,GCC117,6,7,10,24,106,180,180,1,False,5,Ótimo,True,True,0.19694349999917904
+VET_30,Limite persistente (-2),2,2,,10,11,12,30,254,308,308,1,False,3,Ótimo,True,True,0.3151475000049686
+VET_30,Limite persistente (-4),2,4,,10,11,12,30,254,286,286,1,False,11,Ótimo,True,True,3.448061900002358
+VET_30,Limite persistente (-8),2,8,,10,,12,30,254,242,242,,False,,Inviável por capacidade,False,False,4.9700000090524554e-05
+VET_30,Reprovação inicial + limite (-4),2,4,GQI167,10,12,12,30,257,286,286,2,False,22,Ótimo,True,True,3.2244108999948367

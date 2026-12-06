@@ -1,0 +1,55 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 2   |Cols| = 2   |NZ| = 2
+  Variables: 1 binary, 0 integer, 1 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1,  4]   κ ≈  4
+    Cost    ∈ [1,  1]   κ ≈  1
+    Bounds  ∈ [1,  1]   κ ≈  1
+    RHS     ∈ [1, 18]   κ ≈ 18
+
+✔ Problem loaded — 2 rows, 2 cols, 2 NZ, 1 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 1 bounds tightened (1 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 2 rows removed (2 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
+  LP auto: recommended primal_sprint
+✔ LP Optimal — Frac: 0/1 (0.0%)   Obj: 0   Time: 0.001s
+
+▶ Preprocessing
+
+
+  Processed model: 0 rows, 0 cols, 0 NZ
+
+  Conflict graph: built in 0.00s, density 10.000%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.000s
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 4.6e-05s
+
+Result - Optimal solution found
+Objective value:                0
+Enumerated nodes:               0
+Total iterations:               0
+Time (B&C, Wallclock seconds):  0.00125289
+Total time (Wallclock seconds): 0.00561094   (CPU seconds):             0.01

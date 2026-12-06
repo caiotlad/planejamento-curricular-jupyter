@@ -1,0 +1,36 @@
+﻿cenario,evento,inicio,disciplina,reprovada,T_nominal,T_revisto,H,U,creditos_pendentes,capacidade_disponivel,capacidade_util,atraso,preservado,movidas,status,prazo_certificado,mudancas_certificadas,tempo_s,reducao
+CC_18,Reprovação inicial,2,GMM102,GMM102,9,9,12,18,142,198,198,0,False,2,Ótimo,True,True,0.2054294999979902,
+CC_18,Reprovação final,10,GAC120,GAC120,9,10,12,18,4,54,48,1,False,0,Ótimo,True,True,0.0391135999961989,
+CC_18,Oferta inicial,1,GMM102,,9,9,12,18,156,216,216,0,False,3,Ótimo,True,True,0.22255320000112988,
+CC_18,Oferta final,9,GAC120,,9,10,12,18,18,72,72,1,False,1,Ótimo,True,True,0.23636570000235224,
+CC_18,Oferta fora do plano,1,GAC120,,9,9,12,18,156,216,216,0,True,0,Preservado,True,True,0.00024159999884432182,
+CC_18,Limite pontual,2,,,9,9,12,18,138,194,194,0,False,2,Ótimo,True,True,0.17814769999677083,4
+CC_18,Limite persistente,2,,,9,,12,18,138,132,132,,False,,Inviável por capacidade,False,False,6.290000601438805e-05,6
+CC_24,Reprovação inicial,2,GMM102,GMM102,7,7,10,24,136,216,216,0,False,2,Ótimo,True,True,0.1462498000037158,
+CC_24,Reprovação final,8,GAC105,GAC105,7,8,10,24,4,72,72,1,False,0,Ótimo,True,True,0.04040279999753693,
+CC_24,Oferta inicial,1,GMM102,,7,7,10,24,156,240,240,0,False,3,Ótimo,True,True,0.19223589999455726,
+CC_24,Oferta final,7,GAC105,,7,8,10,24,20,96,96,1,False,1,Ótimo,True,True,0.2155166000011377,
+CC_24,Oferta fora do plano,1,GAC105,,7,7,10,24,156,240,240,0,True,0,Preservado,True,True,0.00024680000205989927,
+CC_24,Limite pontual,2,,,7,7,10,24,132,212,212,0,False,1,Ótimo,True,True,0.13962570000148844,4
+CC_24,Limite persistente,2,,,7,9,10,24,132,162,162,2,False,9,Ótimo,True,True,0.16719889999512816,6
+CC_30,Reprovação inicial,2,GCC261,GCC261,6,6,10,30,130,270,270,0,False,8,Ótimo,True,True,0.1698300000061863,
+CC_30,Reprovação final,7,GAC105,GAC105,6,7,10,30,4,120,112,1,False,0,Ótimo,True,True,0.058903400000417605,
+CC_30,Oferta inicial,1,GCC261,,6,6,10,30,156,300,300,0,False,9,Ótimo,True,True,0.1706826000008732,
+CC_30,Oferta final,6,GAC105,,6,7,10,30,20,150,140,1,False,1,Ótimo,True,True,0.23430930000176886,
+CC_30,Oferta fora do plano,1,GAC105,,6,6,10,30,156,300,300,0,True,0,Preservado,True,True,0.000247199997829739,
+CC_30,Limite pontual,2,,,6,6,10,30,126,266,266,0,False,1,Ótimo,True,True,0.12213779999729013,4
+CC_30,Limite persistente,2,,,6,7,10,30,126,216,216,1,False,5,Ótimo,True,True,0.1586654999991879,6
+CC_AVANCADO,Reprovação inicial,2,GCC117,GCC117,6,6,10,24,106,216,216,0,False,1,Ótimo,True,True,0.10690880000038305,
+CC_AVANCADO,Reprovação final,7,GAC105,GAC105,6,7,10,24,4,96,96,1,False,0,Ótimo,True,True,0.041231400005926844,
+CC_AVANCADO,Oferta inicial,1,GCC117,,6,6,10,24,124,240,240,0,False,2,Ótimo,True,True,0.12488470000243979,
+CC_AVANCADO,Oferta final,6,GAC105,,6,7,10,24,20,120,120,1,False,1,Ótimo,True,True,0.23543449999851873,
+CC_AVANCADO,Oferta fora do plano,1,GAC105,,6,6,10,24,124,240,240,0,True,0,Preservado,True,True,0.0007932000007713214,
+CC_AVANCADO,Limite pontual,2,,,6,6,10,24,102,212,212,0,False,1,Ótimo,True,True,0.12733830000070157,4
+CC_AVANCADO,Limite persistente,2,,,6,8,10,24,102,162,162,2,False,7,Ótimo,True,True,0.7209016999986488,6
+VET_30,Reprovação inicial,2,GQI167,GQI167,10,10,12,30,257,330,330,0,False,19,Ótimo,True,True,0.21586280000337865,
+VET_30,Reprovação final,11,EMV0756,EMV0756,10,11,12,30,19,60,38,1,False,0,Ótimo,True,True,0.0835397999981069,
+VET_30,Oferta inicial,1,GQI167,,10,10,12,30,282,360,360,0,False,22,Ótimo,True,True,0.24202099999820348,
+VET_30,Oferta final,10,EMV0756,,10,11,12,30,27,90,90,1,False,1,Ótimo,True,True,0.2450161000015214,
+VET_30,Oferta fora do plano,1,EMV0756,,10,10,12,30,282,360,360,0,True,0,Preservado,True,True,0.0006810999984736554,
+VET_30,Limite pontual,2,,,10,10,12,30,254,326,326,0,False,2,Ótimo,True,True,0.24070599999686237,4
+VET_30,Limite persistente,2,,,10,12,12,30,254,264,264,2,False,11,Ótimo,True,True,1.2192173000003095,6

@@ -1,0 +1,129 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 271   |Cols| = 303   |NZ| = 3707
+  Variables: 266 binary, 0 integer, 37 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 7970]   κ ≈ 7970
+    Cost    ∈ [1,    1]   κ ≈    1
+    Bounds  ∈ [1,    1]   κ ≈    1
+    RHS     ∈ [1,   20]   κ ≈   20
+
+✔ Problem loaded — 271 rows, 303 cols, 3707 NZ, 266 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 32 bounds tightened (32 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 39 rows removed (38 all-fixed, 0 duplicate, 1 parallel), 1 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    3.700000e+01   3.3421e+01   1.8916e+02    0.003
+  ─────────────────────── restart ─────────────────────────────────────
+  LP             55    4.007653e+00   0.0000e+00   0.0000e+00    0.004
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 28/266 (10.5%)   Obj: 4.00765   Iters: 55   Time: 0.004s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1      20         0           89      6   0.010
+      2       0         0            9      0   0.011
+      3       0         0            4      0   0.014
+
+  Processed model: 164 rows, 207 cols, 2400 NZ
+                   207 integer (207 binary)
+
+  SOS2: 26 sets found (163 members) — not used (0 overlaps, 207 integer vars; too much overlap)
+  Conflict graph: built in 0.00s, density 0.850%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.012s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (10 fractional, suminf 4.265)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1           10       4.2653 not converging                   0.020
+      1      2            6       2.2653 converging                       0.020
+      1      3            6       1.9320 converging                       0.020
+      1      4            6       2.5199 oscillating                      0.021
+      1      5            6       1.9320 oscillating                      0.021
+      1      6            6       2.5199 oscillating                      0.022
+      1      7            6       1.9320 oscillating                      0.022
+      1      8            6       2.5199 oscillating                      0.023
+      1      9            6       1.9320 oscillating                      0.023
+      1     10           10       3.7578 oscillating                      0.024
+ ★    2     30           10       4.2653 b&b solution                8    0.054
+      2     59            4       0.9705 no solution                      0.072
+
+✔ Feasibility pump — best 8 in 0.058s (2 rounds, 59 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.001
+  RINS                     no solution                    0.001
+
+✔ Root node heuristics — best 8 in 0.060s
+
+▶ Cut generation (root node)
+
+  Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
+  ──── ──────── ──────── ────── ────────── ──────────────── ────────
+     1      164        0     10      4.265          4.13265    0.080
+     2      171        7      4     0.4706          20.8824    0.080
+
+  ✘ LP relaxation infeasible or too expensive
+
+
+✔ Optimal — Obj: 8   Bound: 8   Gap: 0.00%   Nodes: 0   Iters: 83   Time: 0.090s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 104   Fathoming: 0 times, 0 nodes, 0 iters
+
+  Cut generator summary:
+  Generator              Row cuts Avg density Col cuts   Time(s) Next run    
+  ────────────────────── ──────── ─────────── ──────── ───────── ────────────
+  Probing                       1       113.0       12     0.000 every node  
+  Gomory                        5        25.8        0     0.000 every node  
+  Knapsack                      5        15.6        0     0.001 every node  
+  Clique                        0         0.0        0     0.000 disabled    
+  MixedIntegerRounding2         1       114.0        0     0.001 disabled    
+  FlowCover                     0         0.0        0     0.000 disabled    
+  TwoMirCuts                   11        31.2        0     0.000 disabled    
+
+✔ Cut generation complete — 7 cuts, obj 4.13265 → 20.8824 in 2 passes
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.0012s
+
+Result - Optimal solution found
+Objective value:                8
+Enumerated nodes:               0
+Total iterations:               83
+Time (B&C, Wallclock seconds):  0.0871511
+Total time (Wallclock seconds): 0.103528   (CPU seconds):             0.104

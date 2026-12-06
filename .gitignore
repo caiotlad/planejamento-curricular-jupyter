@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 resultados_novos_*/
 *.pyc
+resultados_fase4_novos_*/

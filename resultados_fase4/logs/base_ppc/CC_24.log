@@ -1,0 +1,135 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 20 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 372   |Cols| = 361   |NZ| = 6712
+  Variables: 352 binary, 0 integer, 9 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 11127]   κ ≈ 11127
+    Cost    ∈ [1,     1]   κ ≈     1
+    Bounds  ∈ [1,     1]   κ ≈     1
+    RHS     ∈ [1,    24]   κ ≈    24
+
+✔ Problem loaded — 372 rows, 361 cols, 6712 NZ, 352 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 20
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 38 bounds tightened (38 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 51 rows removed (50 all-fixed, 0 duplicate, 1 parallel), 1 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    0.000000e+00   4.3633e+01   0.0000e+00    0.008
+  LP            166    0.000000e+00   0.0000e+00   0.0000e+00    0.015
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 92/352 (26.1%)   Obj: 0   Iters: 166   Time: 0.015s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1      27         0           83      8   0.029
+      2       0         0           87      0   0.034
+      3       0         0            7      0   0.041
+
+  Processed model: 261 rows, 279 cols, 4281 NZ
+                   279 integer (279 binary)
+
+  SOS1: 43 sets, 279 members (avg 6.5 members/set)
+  Conflict graph: built in 0.00s, density 0.703%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.034s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (87 fractional, suminf 23.88)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1           21       5.4523 converging                       0.063
+      1      2           18       4.4523 converging                       0.064
+      1      3           18       4.4523 not converging                   0.065
+      1      4            6       2.1334 converging                       0.067
+      1      5            6       1.2268 converging                       0.068
+      1      6            6       2.1334 oscillating                      0.069
+      1      7           15       4.1159 oscillating                      0.072
+      1      8            9       1.7840 oscillating                      0.073
+      1      9            5       0.4506 oscillating                      0.074
+      1     10            5       1.7097 oscillating                      0.075
+      1    100            5       1.6105 no solution                      0.213
+
+✔ Feasibility pump — no solution in 0.191s (1 round, 100 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.008
+  RINS                     no solution                    0.000
+
+✔ Root node heuristics — no solution in 0.199s
+
+▶ Cut generation (root node)
+
+  Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
+  ──── ──────── ──────── ────── ────────── ──────────────── ────────
+     1      261        0     87      23.88                0    0.250
+     2      273       12     36      10.68                0    0.300
+     3      275       14     15      4.176                0    0.320
+     4      275       14     20      3.226                0    0.320
+     5      274       13      2     0.0602                0    0.330
+     6      275       14      0          0                0    0.340
+
+  Cut generator summary:
+  Generator              Row cuts Avg density Col cuts   Time(s) Next run    
+  ────────────────────── ──────── ─────────── ──────── ───────── ────────────
+  Probing                      46        15.3        3     0.013 every node  
+  Gomory                       47       169.2        5     0.014 every node  
+  Knapsack                      4         8.8        0     0.000 every node  
+  Clique                        0         0.0        0     0.000 disabled    
+  MixedIntegerRounding2         6       122.3        0     0.010 disabled    
+  FlowCover                     0         0.0        0     0.000 disabled    
+  TwoMirCuts                  102       141.2        4     0.017 disabled    
+  ZeroHalf                      7        75.9        0     0.007 disabled    
+
+✔ Cut generation complete — 14 cuts, obj 0 → 0 in 6 passes
+
+▶ Branch and bound
+
+     Nodes   OnTree  Depth         BestSol Method                 BestBound     Gap%   Time(s)
+  ──────── ──────── ────── ─────────────── ──────────────── ─────────────── ──────── ─────────
+ ★       0        0      0               0 DiveCoefficient                0    0.00%     0.340
+
+✔ Optimal — Obj: 0   Bound: 0   Gap: 0.00%   Nodes: 0   Iters: 361   Time: 0.350s
+  Strong branching: 4 calls, 4 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.00436s
+
+Result - Optimal solution found
+Objective value:                0
+Enumerated nodes:               0
+Total iterations:               361
+Time (B&C, Wallclock seconds):  0.364383
+Total time (Wallclock seconds): 0.396238   (CPU seconds):             0.395

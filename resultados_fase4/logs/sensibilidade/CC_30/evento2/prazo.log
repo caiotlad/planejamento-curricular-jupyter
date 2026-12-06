@@ -1,0 +1,105 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 304   |Cols| = 316   |NZ| = 5777
+  Variables: 315 binary, 1 integer, 0 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 7120]   κ ≈ 7120
+    Cost    ∈ [1,    1]   κ ≈    1
+    Bounds  ∈ [1,    9]   κ ≈    9
+    RHS     ∈ [1,   26]   κ ≈   26
+
+✔ Problem loaded — 304 rows, 316 cols, 5777 NZ, 316 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 24 bounds tightened (24 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 32 rows removed (32 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    6.435243e+00   3.9910e+01   0.0000e+00    0.005
+  LP             85    6.000000e+00   0.0000e+00   0.0000e+00    0.006
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 32/316 (10.1%)   Obj: 6   Iters: 85   Time: 0.006s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1      16         0          161      0   0.014
+      2       0         0           30      0   0.016
+      3       0         0            1      0   0.021
+
+  Processed model: 265 rows, 273 cols, 4691 NZ
+                   273 integer (272 binary)
+
+  SOS1: 35 sets, 272 members (avg 7.8 members/set)
+  Conflict graph: built in 0.00s, density 0.848%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.020s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (21 fractional, suminf 7.184)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1           12       4.0084 converging                       0.032
+      1      2            6       2.1656 converging                       0.033
+      1      3            2       0.1656 converging                       0.034
+      1      4            2       0.1656 not converging                   0.034
+      1      5            2       0.7584 oscillating                      0.035
+      1      6            6       2.0588 oscillating                      0.036
+      1      7            2       0.6152 oscillating                      0.037
+      1      8            2       0.5496 oscillating                      0.037
+      1      9            2       0.9972 oscillating                      0.038
+      1     10            2       0.9551 oscillating                      0.038
+ ★    2     37           12       4.0084 b&b solution                8    0.085
+      2    136           20       8.2367 no solution                      0.178
+
+✔ Feasibility pump — best 6 in 0.161s (2 rounds, 136 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.003
+  RINS                     no solution                    0.002
+
+✔ Root node heuristics — best 6 in 0.167s
+
+✔ Optimal — Obj: 6   Bound: 6   Gap: 0.00%   Nodes: 0   Iters: 47   Time: 0.200s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.00157s
+
+Result - Optimal solution found
+Objective value:                6
+Enumerated nodes:               0
+Total iterations:               47
+Time (B&C, Wallclock seconds):  0.200815
+Total time (Wallclock seconds): 0.213659   (CPU seconds):             0.215

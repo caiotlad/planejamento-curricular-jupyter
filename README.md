@@ -1,18 +1,13 @@
-# Planejamento curricular individual — fase 3
+# Planejamento curricular individual
 
-GCC118 - Programação Matemática / UFLA / 2026/2.
+GCC118 · Programação Matemática · UFLA · 2026/2  
+Caio Teixeira Ladeira · Fase 4 (Etapa 5)
 
-Aluno: Caio Teixeira Ladeira.
+O modelo nominal distribui componentes pendentes no menor número de períodos e, nessa duração, minimiza o desequilíbrio de créditos. Quando há uma perturbação, a revisão preserva as aprovações anteriores e minimiza o prazo de conclusão. Nesse prazo, minimiza o número de disciplinas futuras deslocadas.
 
-O problema é distribuir os componentes pendentes no menor número de períodos e, com essa duração, equilibrar os créditos.
+## Executar e reproduzir
 
-A entrega da fase 3 compara construção gulosa, busca local, GRASP e Branch and Bound limitado com a referência exata PuLP/CBC. A proposta da fase 0, a caracterização dos dados e a formulação das fases anteriores acompanham a entrega.
-
-## Abrir e executar
-
-O código e os resultados estão em [Planejamento_Curricular.ipynb](Planejamento_Curricular.ipynb).
-
-Com Python 3.12, dentro desta pasta:
+Abra [Planejamento_Curricular.ipynb](Planejamento_Curricular.ipynb) a partir deste diretório. Instale as dependências em um ambiente Python 3.12. No PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -20,59 +15,42 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m jupyterlab Planejamento_Curricular.ipynb
 ```
 
-Selecione o kernel do ambiente onde instalou as dependências e use **Restart Kernel and Run All Cells**.
+No JupyterLab, selecione o kernel desse ambiente e use **Restart Kernel and Run All Cells**. As saídas da execução também estão armazenadas no notebook.
 
-Na seção **1. Parâmetros**:
+- **Seções 1 a 9.** `REEXECUTAR = False` carrega os resultados nominais da Fase 3 e verifica os planos, as melhoras locais e as dimensões dos modelos. Mude para `True` para repetir as medições nominais.
+- **Seções 10.1 a 10.3.** `REEXECUTAR_FASE4 = False` carrega e verifica a calibração, a avaliação, os certificados e os cenários de incerteza. Com `True`, o notebook refaz os experimentos e as provas auxiliares sobre os planos de referência arquivados em `resultados/`. O orçamento padrão de revisão é de 8 s por chamada do CBC.
 
-- `REEXECUTAR = False` carrega as medições entregues; se não houver medições, executa os cenários.
-- `REEXECUTAR = True` faz novas medições em uma pasta `resultados_novos_...`, preservando o conjunto entregue.
-- `SEGUNDOS = 20` limita cada chamada ao CBC. Um cenário pode ter duas chamadas.
-- `SEMENTES_GRASP = (1, 2, 3, 4, 5)`, `INICIOS_GRASP = 8` e `TAMANHO_LRC = 3` definem o protocolo do GRASP.
-- `LIMITE_NOS = 50_000` define o orçamento de Branch and Bound por cenário.
+Novas medições são salvas em diretórios com data e hora. Tempos e incumbentes de chamadas interrompidas podem variar conforme a máquina e a carga do sistema. Mantenha a estrutura do pacote para executar as verificações. As assinaturas SHA-256 registradas no JSON vinculam as medições aos CSVs curriculares e aos planos nominais de referência.
 
-Mesmo carregando os resultados, executar todas as células roda os testes pequenos, confere os planos e dimensões e apresenta tabelas e gráfico. O notebook entregue também conserva as saídas de sua execução completa.
+## Ler os resultados
 
-## Arquivos importantes
-
-| Caminho | Conteúdo |
+| Arquivo | Conteúdo |
 | --- | --- |
-| [Planejamento_Curricular.ipynb](Planejamento_Curricular.ipynb) | Código e análise em um único notebook |
-| [Proposta da fase 0](relatorio/Proposta_Fase_0.pdf) | Proposta originalmente preparada |
-| [Relatório em PDF](relatorio/Relatorio_Planejamento_Curricular_Jupyter.pdf) | Dados, formulação, métodos, testes e comparação da fase 3 |
-| [Fonte do relatório](relatorio/Relatorio_Planejamento_Curricular_Jupyter.md) | Texto editável |
-| `dados/computacao.csv` e `dados/veterinaria.csv` | Componentes e requisitos curriculares |
-| [comparacao.csv](resultados/comparacao.csv) | Tempos, objetivos, sementes, status, nós, gaps e dimensões |
-| [planos.json](resultados/planos.json) | Planos por cenário e semente, protocolo e verificações |
-| [qualidade_tempo.png](resultados/qualidade_tempo.png) | Figura 1; também incorporada no notebook e no PDF |
-| `resultados/logs/` | Registros do CBC com caminhos temporários abreviados |
+| [Relatório final](relatorio/Relatorio_Final_Fase_4.pdf) | Proposta, dados, formulações, pseudocódigos, experimentos, discussão e referências |
+| [Fonte editável](relatorio/Relatorio_Final_Fase_4.md) | Texto e fórmulas do relatório |
+| [Proposta](relatorio/Proposta_Fase_0.pdf) | Documento entregue na Fase 0 |
+| [Relatório da Fase 3](relatorio/Relatorio_Planejamento_Curricular_Jupyter.pdf) | Registro da entrega anterior |
+| [Comparação nominal](resultados/comparacao.csv) | Tempos, objetivos, sementes, status, gaps e dimensões da Fase 3 |
+| [Planos nominais](resultados/planos.json) | Atribuições por método, cenário e semente |
+| [Qualidade × tempo](resultados/qualidade_tempo.png) | Comparação original com a referência exata do CBC |
+| [Calibração](resultados_fase4/calibracao.csv) e [avaliação](resultados_fase4/avaliacao.csv) | Uma linha por execução do GRASP, com configuração, semente, tempo, objetivos e acerto do ótimo |
+| [Orçamentos de nós](resultados_fase4/arvore.csv) | Qualidade, tempo, nós e status do Branch and Bound |
+| [Diagnóstico SINT_16](resultados_fase4/diagnostico.csv) | Uma linha por início, com configuração, semente, distância do ótimo e acerto |
+| [Cenários de incerteza](resultados_fase4/incerteza.csv) | 35 eventos isolados, com prazo, atraso, disciplinas deslocadas e certificação |
+| [Sensibilidade](resultados_fase4/sensibilidade.csv) | 20 casos adicionais com intensidade variável da redução de créditos e combinação com reprovação |
+| [Base de carga horária do PPC](resultados_fase4/base_ppc.json) | Quatro testes de prazo mínimo com a carga total de Computação como referência para os limiares |
+| [Experimentos detalhados](resultados_fase4/experimentos.json) | Planos, prefixos aprovados, transições em SINT_16, protocolo, ambiente e chamadas do solver |
+| [Certificados](resultados_fase4/certificados.json) | Perfis de carga considerados e status das provas auxiliares |
 
-## Dados e hipóteses
+Os diretórios `resultados/logs/` e `resultados_fase4/logs/` contêm os registros do CBC. `TimeLimit` indica interrupção por tempo. Um plano disponível nesse status é um incumbente. `NodeLimit` indica interrupção pelo orçamento de nós da árvore em Python. Cada revisão usa o menor prazo permitido pela capacidade como ponto de partida. Os campos `prazo_certificado` e `mudancas_certificadas` indicam quais objetivos foram provados, e `chamadas` contém os status originais do solver.
 
-Computação usa a matriz 2023/1, com 47 componentes selecionados. O perfil base aprovou GAC124, GAC108 e GCC218: restam 44 componentes e 156 créditos. Veterinária usa a matriz 2022/2: 63 componentes e 282 créditos pendentes. Históricos, seleção de eletivas e limites de créditos são experimentais.
+## Dados
 
-Os CSV têm código, nome, créditos, carga em unidades de 10 minutos, módulo sugerido, pré-requisitos (`pre`), correquisitos (`co`) e percentual mínimo. Pré-requisitos fortes e mínimos foram reunidos em `pre`, pois o estudo assume aprovação das disciplinas ao final do período. Um correquisito admite aprovação anterior ou matrícula simultânea; relações recíprocas impõem simultaneidade.
+Os conjuntos `dados/computacao.csv` e `dados/veterinaria.csv` contêm recortes das matrizes públicas, com eletivas predefinidas e históricos experimentais. Um requisito em `pre` exige aprovação antes do período. Um `co` permite aprovação anterior ou matrícula simultânea. O percentual de integralização usa carga horária aprovada, inclusive componentes sem créditos. Os eventos de incerteza foram definidos como hipóteses para avaliar atraso e esforço de replanejamento.
 
-Em Computação, Ética exige 60% e os TCCs exigem 65% da carga total aprovada antes do período. O denominador fixo é 16.968 unidades (2.828 horas-relógio), incluindo 108 horas complementares. O histórico assume zero horas complementares aprovadas. Cada TCC tem zero créditos, mas 850 unidades de carga. Componentes do próprio período não liberam o percentual.
+O prazo mede a conclusão dos componentes do recorte. A base experimental de 2.828 horas em Computação soma os componentes selecionados e uma parcela complementar assumida. A seção 10.3 verifica o prazo quando se usa a carga total de 3.201,7 horas publicada no PPC para calcular os limiares, mantendo as disciplinas do recorte.
 
-Oferta, horários, vagas, equivalências e reprovações futuras não são modelados.
-
-## Métodos e comparação
-
-- **Construtiva gulosa**. Preenche cada período por prioridade de liberação de pré-requisitos.
-- **Busca local**. Aplica realocações e trocas viáveis ao plano guloso. O tempo inclui a construção.
-- **GRASP**. Faz um início determinístico e sete inícios guloso-aleatorizados por semente. A busca local refina cada plano viável. O tempo inclui todos os inícios.
-- **Branch and Bound limitado**. Parte da busca local e expande alocações parciais com podas. O tempo inclui construção, busca local e árvore.
-- **CBC**. Resolve o modelo em duas etapas e registra os status, dimensões e limites.
-
-Há nove cenários. As cinco execuções do GRASP por cenário estão no CSV e no JSON. A comparação do relatório usa a mediana e a faixa de B nas execuções viáveis, com T comum aos métodos. A figura exibe cada semente.
-
-Em Branch and Bound, `Optimal` significa que a árvore certificou os dois objetivos. `NodeLimit` indica que a busca atingiu o orçamento e retornou o melhor plano disponível. O CBC conserva o status de cada chamada, inclusive `TimeLimit`. O Apêndice A do relatório descreve os certificados de equilíbrio obtidos separadamente.
-
-Os tempos são observações do protocolo e variam entre execuções. O relatório se refere aos arquivos salvos em `resultados/`.
-
-## Fontes
-
-- [Computação - SIG 313](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=313&op=abrir).
-- [Veterinária - SIG 302](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=302&op=abrir).
-- [TCC I - ementa 9785](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9785) e [TCC II - ementa 9786](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9786).
-- Enunciado GCC118, semestre 2026/2, fornecido na disciplina.
+- [Computação, matriz 313](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=313&op=abrir).
+- [PPC de Ciência da Computação, 2023](https://icet.ufla.br/images/GRADUACAO/Ciencia_Computacao/PPC_Ciencia_da_Computacao-08-11-2023.docx_compressed.pdf).
+- [Veterinária, matriz 302](https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=302&op=abrir).
+- [Ementa de TCC I](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9785) e [ementa de TCC II](https://sig.ufla.br/modulos/publico/matrizes_curriculares/gerar_ementa.php?cod_disciplina=9786).

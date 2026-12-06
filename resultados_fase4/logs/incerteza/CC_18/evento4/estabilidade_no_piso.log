@@ -1,0 +1,31 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 16   |Cols| = 12   |NZ| = 24
+  Variables: 6 binary, 0 integer, 6 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1,  4]   κ ≈  4
+    Cost    ∈ [1,  1]   κ ≈  1
+    Bounds  ∈ [1,  1]   κ ≈  1
+    RHS     ∈ [1, 18]   κ ≈ 18
+
+✔ Problem loaded — 16 rows, 12 cols, 24 NZ, 6 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: INFEASIBLE (singleton rows), 0.000 s.
+Bound tightening: infeasibility proved — skipping solve.
+Total time (Wallclock seconds): 0.0110359   (CPU seconds):             0.011

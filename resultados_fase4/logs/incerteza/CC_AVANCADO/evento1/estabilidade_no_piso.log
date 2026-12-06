@@ -1,0 +1,92 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 152   |Cols| = 173   |NZ| = 1456
+  Variables: 145 binary, 0 integer, 28 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 5420]   κ ≈ 5420
+    Cost    ∈ [1,    1]   κ ≈    1
+    Bounds  ∈ [1,    1]   κ ≈    1
+    RHS     ∈ [1,   24]   κ ≈   24
+
+✔ Problem loaded — 152 rows, 173 cols, 1456 NZ, 145 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 19 bounds tightened (19 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 23 rows removed (23 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psi1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    2.400000e+01   3.4892e+01   8.3317e+01    0.003
+  LP              3    1.000000e+00   0.0000e+00   0.0000e+00    0.003
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 0/145 (0.0%)   Obj: 1   Iters: 3   Time: 0.003s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1      11         0           37      1   0.006
+      2       0         0            3      0   0.008
+
+  Processed model: 91 rows, 111 cols, 894 NZ
+                   111 integer (111 binary)
+
+  SOS2: 11 sets found (55 members) — not used (0 overlaps, 111 integer vars; too much overlap)
+  Conflict graph: built in 0.00s, density 1.216%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.006s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (0 fractional, suminf 0)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+
+✔ Feasibility pump — best 1 in 0.001s (1 round, 0 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.000
+  RINS                     no solution                    0.000
+
+✔ Root node heuristics — best 1 in 0.001s
+
+✔ Optimal — Obj: 1   Bound: 1   Gap: 0.00%   Nodes: 0   Iters: 0   Time: 0.010s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 27   Fathoming: 0 times, 0 nodes, 0 iters
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.000942s
+
+Result - Optimal solution found
+Objective value:                1
+Enumerated nodes:               0
+Total iterations:               0
+Time (B&C, Wallclock seconds):  0.0147979
+Total time (Wallclock seconds): 0.0274689   (CPU seconds):             0.028

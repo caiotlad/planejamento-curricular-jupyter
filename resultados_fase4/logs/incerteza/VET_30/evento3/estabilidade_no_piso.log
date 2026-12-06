@@ -1,0 +1,139 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 1957   |Cols| = 693   |NZ| = 11507
+  Variables: 630 binary, 0 integer, 63 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 20]   κ ≈ 20
+    Cost    ∈ [1,  1]   κ ≈  1
+    Bounds  ∈ [1,  1]   κ ≈  1
+    RHS     ∈ [1, 30]   κ ≈ 30
+
+✔ Problem loaded — 1957 rows, 693 cols, 11507 NZ, 630 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 218 bounds tightened (218 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 735 rows removed (735 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    3.700000e+01   7.6947e+01   1.8181e+01    0.006
+  LP             49    1.785000e+01   0.0000e+00   0.0000e+00    0.007
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 6/630 (1.0%)   Obj: 17.85   Iters: 49   Time: 0.007s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1     132         0          260     22   0.023
+      2       0         0           10      0   0.028
+      3       0         0           24      0   0.032
+      4       0         0           13      0   0.034
+      5       0         0            2      0   0.036
+      6       0         0            1      0   0.039
+
+  Processed model: 178 rows, 198 cols, 968 NZ
+                   198 integer (198 binary)
+
+  SOS2: 16 sets found (128 members) — not used (0 overlaps, 198 integer vars; too much overlap)
+  Conflict graph: built in 0.00s, density 1.109%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.032s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (9 fractional, suminf 3.467)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1            5       1.2833 converging                       0.045
+      1      2            3       0.8333 converging                       0.046
+      1      3            3       0.8333 not converging                   0.046
+      1      4            3       1.0333 oscillating                      0.046
+      1      5           16       5.2286 oscillating                      0.047
+      1      6           11       3.4262 oscillating                      0.047
+      1      7            8       1.9857 oscillating                      0.048
+      1      8            5       1.1429 oscillating                      0.048
+      1      9            4       1.1429 oscillating                      0.048
+      1     10            5       1.6429 oscillating                      0.049
+      1     30            4       1.0000 no solution                      0.056
+ ★    2     30            5       1.2833 b&b solution               23    0.066
+      2     59           11       2.3329 no solution                      0.078
+
+✔ Feasibility pump — best 23 in 0.035s (2 rounds, 59 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.001
+  RINS                     no solution                    0.001
+
+✔ Root node heuristics — best 23 in 0.037s
+
+▶ Cut generation (root node)
+
+  Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
+  ──── ──────── ──────── ────── ────────── ──────────────── ────────
+     1      178        0      9      3.467               18    0.080
+     2      186        8      9      3.833           19.625    0.080
+     3      187        9     10      3.071          21.1071    0.090
+     4      192       14     16      3.198           21.909    0.090
+     5      192       14      8  0.0006933               22    0.090
+
+▶ Branch and bound
+
+     Nodes   OnTree  Depth         BestSol Method                 BestBound     Gap%   Time(s)
+  ──────── ──────── ────── ─────────────── ──────────────── ─────────────── ──────── ─────────
+ ★       0        0      0              22 DiveCoefficient               22    0.00%     0.100
+
+✔ Optimal — Obj: 22   Bound: 22   Gap: 0.00%   Nodes: 0   Iters: 133   Time: 0.100s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 38   Fathoming: 0 times, 0 nodes, 0 iters
+
+  Cut generator summary:
+  Generator              Row cuts Avg density Col cuts   Time(s) Next run    
+  ────────────────────── ──────── ─────────── ──────── ───────── ────────────
+  Probing                      17         2.6       31     0.003 every node  
+  Gomory                       12        51.0        0     0.001 every node  
+  Knapsack                     21         6.0        0     0.002 every node  
+  Clique                        0         0.0        0     0.000 disabled    
+  MixedIntegerRounding2         2        33.5        0     0.002 disabled    
+  FlowCover                     0         0.0        0     0.001 disabled    
+  TwoMirCuts                   53        38.8        0     0.001 every node  
+  ZeroHalf                      1        27.0        0     0.000 disabled    
+
+✔ Cut generation complete — 14 cuts, obj 18 → 22 in 5 passes
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.00295s
+
+Result - Optimal solution found
+Objective value:                22
+Enumerated nodes:               0
+Total iterations:               133
+Time (B&C, Wallclock seconds):  0.101772
+Total time (Wallclock seconds): 0.138896   (CPU seconds):             0.139

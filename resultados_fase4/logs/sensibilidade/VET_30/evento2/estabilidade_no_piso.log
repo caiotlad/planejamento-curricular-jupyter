@@ -1,0 +1,232 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 1570   |Cols| = 605   |NZ| = 9275
+  Variables: 550 binary, 0 integer, 55 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 20]   κ ≈ 20
+    Cost    ∈ [1,  1]   κ ≈  1
+    Bounds  ∈ [1,  1]   κ ≈  1
+    RHS     ∈ [1, 26]   κ ≈ 26
+
+✔ Problem loaded — 1570 rows, 605 cols, 9275 NZ, 550 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 126 bounds tightened (126 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 415 rows removed (415 all-fixed, 0 duplicate, 0 parallel), 0 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    4.200000e+01   5.5194e+01   2.8904e+01    0.005
+  ─────────────────────── restart ─────────────────────────────────────
+  LP            104    3.911868e+00   0.0000e+00   0.0000e+00    0.008
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 49/550 (8.9%)   Obj: 3.91187   Iters: 104   Time: 0.008s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1     143         0          572      0   0.031
+      2       0         0           35      0   0.039
+      3       0         0           41      0   0.051
+      4       0         0            5      0   0.058
+
+  Processed model: 673 rows, 281 cols, 3580 NZ
+                   281 integer (281 binary)
+
+  SOS2: 24 sets found (168 members) — not used (0 overlaps, 281 integer vars; too much overlap)
+  Conflict graph: built in 0.00s, density 0.673%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.056s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (26 fractional, suminf 7.274)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1           19       3.0153 converging                       0.070
+      1      2           19       2.5175 converging                       0.071
+      1      3           21       1.4474 converging                       0.071
+      1      4           13       2.5767 oscillating                      0.074
+      1      5            9       1.9767 oscillating                      0.075
+      1      6            9       1.6434 oscillating                      0.076
+      1      7            9       1.6434 oscillating                      0.076
+      1      8            9       1.6434 oscillating                      0.077
+      1      9           10       1.9434 oscillating                      0.078
+      1     10           22       7.7214 oscillating                      0.080
+      1    100           11       3.0000 no solution                      0.196
+
+✔ Feasibility pump — no solution in 0.145s (1 round, 100 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.003
+  RINS                     no solution                    0.000
+
+✔ Root node heuristics — no solution in 0.148s
+
+▶ Cut generation (root node)
+
+  Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
+  ──── ──────── ──────── ────── ────────── ──────────────── ────────
+     1      673        0     26      7.274          4.63722    0.220
+     2      689       16     42      10.66                8    0.230
+     3      692       19     45      9.442          8.26371    0.250
+     4      690       17     46      15.64          9.01601    0.270
+     5      694       21     58      12.05          9.30491    0.290
+     6      695       22     58       9.87          9.34614    0.320
+     7      691       18     45      12.69          9.44703    0.350
+     8      688       15     60       16.7          9.48062    0.370
+     9      690       17     40      12.29          9.49205    0.390
+    10      695       22     69      6.387          9.50161    0.410
+    11      696       23     63      11.74          9.50844    0.430
+    12      694       21     60      10.52          9.51792    0.440
+    13      694       21     61      5.291          9.52008    0.460
+    14      692       19     63      10.18          9.52462    0.480
+    15      696       23     63      15.68          9.53223    0.490
+    16      694       21     50      13.74          9.54263    0.510
+    17      693       20     51      15.29          9.58508    0.520
+    18      695       22     53      12.88          9.65341    0.530
+    19      695       22     56      16.92          9.68823    0.550
+    20      695       22     69      16.02          9.70132    0.560
+    21      698       25     64      14.71          9.72497    0.580
+    22      698       25     62      17.09          9.73557    0.590
+    23      693       20     48      14.35          9.74512    0.620
+    24      694       21     55      15.68          9.75177    0.630
+    25      695       22     59      16.19          9.75896    0.650
+    26      693       20     52      14.07          9.76444    0.660
+    27      697       24     58      15.99           9.7682    0.680
+    28      697       24     58      11.82          9.76883    0.690
+    29      700       27     65      15.35          9.76997    0.700
+    30      700       27     69      15.24          9.77112    0.720
+    31      702       29     71      15.73          9.77188    0.740
+    32      705       32     71      16.43          9.77254    0.750
+    33      704       31     76      16.72          9.77374    0.770
+    34      704       31     62      15.47          9.77443    0.790
+    35      701       28     73      15.55          9.77518    0.810
+    36      702       29     69      15.44          9.77583    0.820
+    37      701       28     67       14.6          9.77649    0.840
+    38      699       26     71      15.22          9.77702    0.850
+    39      702       29     62      14.99          9.77748    0.870
+    40      698       25     59      14.12          9.77802    0.890
+    41      698       25     63      15.25          9.77853    0.900
+    42      695       22     59      17.43          9.77953    0.920
+    43      697       24     65      15.14          9.78128    0.930
+    44      698       25     73       15.8           9.7823    0.950
+    45      699       26     60      15.65             9.79    0.960
+    46      700       27     59      16.81          9.79439    0.980
+    47      701       28     59      15.59          9.79685    0.990
+    48      699       26     58      15.47          9.79873     1.01
+    49      701       28     58      15.12          9.80136     1.03
+    50      699       26     54      14.36          9.81359     1.04
+    51      700       27     55      16.39          9.81873     1.05
+    52      700       27     73      17.26          9.82849     1.07
+    53      700       27     60      12.09          9.83382     1.09
+    54      702       29     63         13          9.83509     1.10
+    55      702       29     63      16.21          9.83742     1.12
+    56      697       24     63      15.54          9.83873     1.14
+    57      698       25     63      15.65          9.84245     1.16
+    58      703       30     65      14.62          9.84333     1.18
+    59      701       28     56      16.37          9.84446     1.20
+    60      699       26     59      15.77          9.84483     1.21
+    61      695       22     60      16.62          9.84574     1.23
+    62      699       26     76      12.41          9.84695     1.25
+    63      698       25     77      14.02          9.84761     1.27
+    64      699       26     73      18.02          9.84904     1.28
+    65      700       27     59      14.18          9.85018     1.30
+    66      701       28     61      12.15          9.85192     1.32
+    67      706       33     66      12.23           9.8524     1.33
+    68      704       31     73      14.61           9.8528     1.35
+    69      706       33     73      14.54          9.85302     1.36
+    70      705       32     74       13.1          9.85323     1.38
+    71      704       31     66      15.87          9.85347     1.40
+    72      704       31     70         15          9.85367     1.42
+    73      705       32     65      16.56           9.8538     1.43
+    74      706       33     74      13.62          9.85406     1.45
+    75      705       32     64      12.47          9.85413     1.47
+    76      705       32     67       13.5          9.85419     1.48
+    77      702       29     62      14.96          9.85422     1.49
+    78      704       31     69      16.55          9.85424     1.51
+    79      703       30     68      13.17          9.85427     1.53
+    80      706       33     73      15.76           9.8543     1.54
+    81      705       32     63      16.82          9.85435     1.56
+    82      706       33     75      16.01          9.85437     1.58
+    83      710       37     81       14.9          9.85437     1.59
+    84      706       33     67      15.29          9.85439     1.61
+    85      707       34     67       15.6          9.85443     1.62
+    86      706       33     70      14.89          9.85444     1.64
+    87      704       31     71      16.22          9.85447     1.65
+    88      704       31     65      15.96          9.85451     1.67
+    89      701       28     59      11.67          9.85457     1.68
+    90      698       25     67      16.26          9.85466     1.70
+    91      703       30     81      16.54          9.85481     1.71
+    92      703       30     67      15.62          9.85495     1.73
+    93      707       34     71       15.7          9.85508     1.75
+    94      703       30     68      16.01          9.85512     1.76
+    95      706       33     78      14.77          9.85524     1.78
+    96      703       30     68      15.03          9.85534     1.79
+    97      704       31     71      15.73           9.8554     1.81
+    98      705       32     67      16.67          9.85547     1.83
+    99      701       28     67         15          9.85551     1.84
+   100      704       31     69      16.59          9.85557     1.86
+
+  Cut generator summary:
+  Generator              Row cuts Avg density Col cuts   Time(s) Next run    
+  ────────────────────── ──────── ─────────── ──────── ───────── ────────────
+  Probing                      61         2.1        0     0.332 every node  
+  Gomory                     1973       277.2        0     0.256 every node  
+  Knapsack                     61         7.3        0     0.053 every node  
+  Clique                        0         0.0        0     0.009 disabled    
+  MixedIntegerRounding2         1        87.0        0     0.082 disabled    
+  FlowCover                     0         0.0        0     0.011 disabled    
+  TwoMirCuts                  308       117.8        0     0.044 every node  
+  ZeroHalf                    277        43.0        0     0.078 every node  
+
+✔ Cut generation complete — 34 cuts, obj 4.63722 → 9.8556 in 100 passes
+
+▶ Branch and bound
+
+     Nodes   OnTree  Depth         BestSol Method                 BestBound     Gap%   Time(s)
+  ──────── ──────── ────── ─────────────── ──────────────── ─────────────── ──────── ─────────
+         0        1      0               —                           9.8556        —      2.10
+        11       11     10               —                           9.8556        —      2.81
+
+✔ Optimal — Obj: 11   Bound: 11   Gap: 0.00%   Nodes: 263   Iters: 13.9K   Time: 3.31s
+  Strong branching: 852 calls, 22.9K iters, 4 nodes fathomed, 4 vars fixed
+  Max depth: 32   Vars fixed on cost: 2047   Fathoming: 0 times, 0 nodes, 0 iters
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.00373s
+
+Result - Optimal solution found
+Objective value:                11
+Enumerated nodes:               263
+Total iterations:               13942
+Time (B&C, Wallclock seconds):  3.34444
+Total time (Wallclock seconds): 3.36664   (CPU seconds):             3.366

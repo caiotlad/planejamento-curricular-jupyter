@@ -1,0 +1,129 @@
+CBC devel — COIN-OR Branch and Cut
+  args: modelo.mps -sec 8 -randomCbcSeed 1 -ratio 0 -allow 0 -threads 1 -timeMode elapsed -randomSeed 1 -solve -printingOptions all -solution solucao.sol
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: MODEL
+  |Rows| = 431   |Cols| = 440   |NZ| = 7217
+  Variables: 396 binary, 0 integer, 44 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 9670]   κ ≈ 9670
+    Cost    ∈ [1,    1]   κ ≈    1
+    Bounds  ∈ [1,    1]   κ ≈    1
+    RHS     ∈ [1,   18]   κ ≈   18
+
+✔ Problem loaded — 431 rows, 440 cols, 7217 NZ, 396 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 8
+  randomCbcSeed  42 → 1
+  allowableGap  1e-12 → 0
+  threads  0 → 1
+  randomSeed  1234567 → 1
+
+▶ Root LP relaxation
+
+  Bound tightening: 43 bounds tightened (43 fixed) in 0.000 s.
+  Clique strengthening: no changes (0.00s)
+  Coefficient strengthening: no changes (0.00s)
+  Row reductions: 56 rows removed (55 all-fixed, 0 duplicate, 1 parallel), 1 row bounds tightened (0.00s)
+  LP auto: recommended dual_pesteep_psineg1_pertv61
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Dual            0    4.100000e+01   3.5783e+01   2.3765e+02    0.004
+  LP              5    1.333333e+00   0.0000e+00   0.0000e+00    0.005
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 2/396 (0.5%)   Obj: 1.33333   Iters: 5   Time: 0.005s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1      27         0          170     10   0.015
+      2       0         0           14      0   0.018
+      3       0         0            4      0   0.022
+
+  Processed model: 292 rows, 317 cols, 5127 NZ
+                   317 integer (317 binary)
+
+  SOS1: 43 sets, 317 members (avg 7.4 members/set)
+  Conflict graph: built in 0.00s, density 0.686%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.021s
+
+▶ Root node heuristics
+
+▶ Feasibility pump (2 fractional, suminf 0.6667)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1            2       0.6667 not converging                   0.031
+      1      2            2       0.6667 not converging                   0.032
+      1      3           22       5.9249 oscillating                      0.033
+      1      4            6       2.6749 oscillating                      0.034
+      1      5            6       2.3416 oscillating                      0.035
+      1      6            5       1.6617 oscillating                      0.036
+      1      7            5       1.6617 oscillating                      0.037
+      1      8            4       1.2996 oscillating                      0.037
+      1      9            4       1.0830 oscillating                      0.038
+      1     10           12       4.2838 oscillating                      0.041
+      1     30            6       1.4163 no solution                      0.060
+ ★    2     30            2       0.6667 b&b solution                3    0.071
+      2     59            2       0.6667 no solution                      0.094
+
+✔ Feasibility pump — best 3 in 0.065s (2 rounds, 59 passes)
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  rounding                 no solution                    0.000
+  greedy cover             no solution                    0.000
+  greedy equality          no solution                    0.000
+  DiveCoefficient          no solution                    0.001
+  RINS                     no solution                    0.001
+
+✔ Root node heuristics — best 3 in 0.068s
+
+▶ Cut generation (root node)
+
+  Pass     Rows    Tight   Frac     Suminf        Objective  Time(s)
+  ──── ──────── ──────── ────── ────────── ──────────────── ────────
+     1      292        0      2     0.6667          1.33333    0.100
+
+  ✘ LP relaxation infeasible or too expensive
+
+
+✔ Optimal — Obj: 3   Bound: 3   Gap: 0.00%   Nodes: 0   Iters: 0   Time: 0.100s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 39   Fathoming: 0 times, 0 nodes, 0 iters
+
+  Cut generator summary:
+  Generator              Row cuts Avg density Col cuts   Time(s) Next run    
+  ────────────────────── ──────── ─────────── ──────── ───────── ────────────
+  Probing                       1         0.0        4     0.000 every node  
+  Gomory                        0         0.0        0     0.000 disabled    
+  Knapsack                      0         0.0        0     0.000 disabled    
+  Clique                        0         0.0        0     0.000 disabled    
+  MixedIntegerRounding2         0         0.0        0     0.000 disabled    
+  FlowCover                     0         0.0        0     0.000 disabled    
+  TwoMirCuts                    0         0.0        0     0.000 disabled    
+  ZeroHalf                      0         0.0        0     0.000 disabled    
+
+✔ Cut generation complete — 0 cuts, obj 1.33333 → 1.33333 in 1 pass
+
+▶ Postprocessing
+
+✔ Postprocessing complete — Time: 0.00199s
+
+Result - Optimal solution found
+Objective value:                3
+Enumerated nodes:               0
+Total iterations:               0
+Time (B&C, Wallclock seconds):  0.10286
+Total time (Wallclock seconds): 0.133779   (CPU seconds):             0.134
